@@ -23,6 +23,11 @@ from langchain_core.prompts import ChatPromptTemplate
 load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    try:
+        GROQ_API_KEY = st.secrets.get("GROQ_API_KEY")
+    except FileNotFoundError:
+        pass
 
 # This model supports both text and image inputs on Groq.
 MODEL_NAME = "qwen/qwen3.8-27b"
@@ -81,7 +86,7 @@ st.markdown(
 # =========================================================
 
 if not GROQ_API_KEY:
-    st.error("GROQ_API_KEY was not found. Check your .env file.")
+    st.error("GROQ_API_KEY was not found. Set it in your .env file or Streamlit Cloud secrets.")
     st.stop()
 
 
