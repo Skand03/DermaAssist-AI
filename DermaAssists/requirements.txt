@@ -1,0 +1,14 @@
+langchain
+langgraph
+python-dotenv
+langchain-groq
+langchain-openai
+langchain-gemini
+streamlit
+langchain-community
+pymupdf
+langchain-text-splitters
+langchain-groq
+langchain-huggingface
+sentence-transformers
+pypdf
